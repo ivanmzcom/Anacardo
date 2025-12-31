@@ -1,0 +1,21 @@
+---
+version: "2.1"
+services:
+  swag:
+    image: lscr.io/linuxserver/swag
+    container_name: swag
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Europe/Madrid
+      - URL=ncrd.es
+      - SUBDOMAINS=wildcard
+      - VALIDATION=dns
+      - DNSPLUGIN=cloudflare
+      - EMAIL=ivan@ivanmz.com
+      - ONLY_SUBDOMAINS=false
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
